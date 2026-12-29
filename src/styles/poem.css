@@ -1,0 +1,175 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+.rose-poem {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+.rose-poem.poem-visible {
+  opacity: 1;
+}
+
+.poem-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vh, 65px);
+
+  width: min(22vw, 350px);
+}
+
+.poem-left {
+  left: 2%;
+  text-align: left;
+}
+
+.poem-right {
+  right: 2%;
+  text-align: right;
+}
+
+.poem-stanza {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+
+  font-size: clamp(12px, 1.05vw, 17px);
+  line-height: 1.55;
+  letter-spacing: 0;
+
+  color: #f6dce8;
+
+  text-shadow:
+    0 0 15px rgba(255, 91, 157, 0.25),
+    0 0 35px rgba(255, 91, 157, 0.12);
+
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(15px);
+
+  transition:
+    opacity 2.5s ease,
+    filter 2.5s ease,
+    transform 2.5s ease;
+}
+
+.poem-visible .poem-stanza {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.poem-visible .poem-left .poem-stanza:nth-child(1) {
+  transition-delay: 0.3s;
+}
+
+.poem-visible .poem-left .poem-stanza:nth-child(2) {
+  transition-delay: 1.5s;
+}
+
+.poem-visible .poem-right .poem-stanza:nth-child(1) {
+  transition-delay: 2.7s;
+}
+
+.poem-visible .poem-right .poem-stanza:nth-child(2) {
+  transition-delay: 3.9s;
+}
+
+.poem-signature {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 1.8vw, 28px);
+
+  color: #ff9cc5;
+
+  text-shadow:
+    0 0 18px rgba(255, 79, 154, 0.5);
+
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+.poem-visible .poem-signature {
+  opacity: 1;
+  transition-delay: 6s;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1000px) {
+  .hero:has(.rose-poem) {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    padding-top: 100svh;
+  }
+
+  .hero:has(.rose-poem) .atmosphere,
+  .hero:has(.rose-poem) .canvas {
+    inset: 0 0 auto;
+    height: 100svh;
+  }
+
+  .hero:has(.rose-poem) .hero-copy {
+    top: 70svh;
+    bottom: auto;
+  }
+
+  .hero:has(.rose-poem) .controls {
+    top: calc(100svh - 56px);
+    bottom: auto;
+  }
+
+  .rose-poem {
+    position: relative;
+    inset: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+
+    padding: 35px 24px 60px;
+  }
+
+  .poem-side {
+    position: static;
+    transform: none;
+    width: auto;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .poem-stanza {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rose-poem {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 25px 18px 45px;
+  }
+
+  .poem-stanza {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-poem,
+  .poem-stanza,
+  .poem-signature {
+    transition: none;
+    filter: none;
+  }
+}
