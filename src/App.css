@@ -1,0 +1,747 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=DM+Sans:wght@400;500&family=Great+Vibes&display=swap');
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f8e0eb;
+  background: #030103;
+  font-synthesis: none;
+  --pink: #ff9cc5;
+  --pale: #ffd0e3;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 5px;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #030103;
+}
+
+.hero:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(83, 14, 46, 0.27),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 70%,
+      rgba(36, 8, 26, 0.30),
+      transparent 65%
+    ),
+    #030103;
+  pointer-events: none;
+}
+
+.hero-brand {
+  position: absolute;
+  z-index: 5;
+  top: 3.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  white-space: nowrap;
+  color: #d5a4bc;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+}
+
+.brand-star {
+  color: var(--pink);
+  font-size: 18px;
+  text-shadow: 0 0 12px #ff4f9a;
+}
+
+.opening {
+  position: absolute;
+  z-index: 6;
+  top: 43%;
+  left: 50%;
+  width: min(90%, 700px);
+  transform: translate(-50%, 12px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease, transform 1.6s ease;
+}
+
+.opening-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  animation: openingFade 3s both;
+}
+
+.opening-small,
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: #d39bb5;
+}
+
+.opening p {
+  margin: 14px 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.5vw, 48px);
+  font-style: italic;
+  color: var(--pale);
+  text-shadow: 0 0 30px rgba(255, 79, 154, 0.45);
+}
+
+@keyframes openingFade {
+  0% { opacity: 0; }
+  35%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.rose-canvas {
+  position: absolute;
+  z-index: 2;
+  width: 60%;
+  height: 100%;
+  left: 20%;
+  top: 0;
+}
+
+.rose-canvas canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+.moon {
+  position: absolute;
+  z-index: 0;
+  top: 15%;
+  left: 51%;
+  width: clamp(90px, 13vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    inset -10px -3px 14px rgba(255, 166, 210, 0.35),
+    9px 3px 35px rgba(255, 92, 165, 0.08);
+  transform: rotate(-25deg);
+  transition: opacity 4s ease;
+  pointer-events: none;
+}
+
+.moon-on {
+  opacity: 0.4;
+}
+
+.poem-layout {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.poem-column {
+  position: absolute;
+  top: 48%;
+  transform: translateY(-50%);
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vh, 62px);
+}
+
+.poem-column.left {
+  left: 3%;
+  text-align: left;
+}
+
+.poem-column.right {
+  right: 3%;
+  text-align: right;
+}
+
+.stanza {
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.42vw, 23px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #f7dce9;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(15px);
+  transition:
+    opacity 2s ease,
+    filter 2s ease,
+    transform 2s ease;
+  text-shadow: 0 0 18px rgba(255, 79, 154, 0.22);
+}
+
+.stanza span {
+  display: block;
+}
+
+.stanza.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.signature {
+  position: absolute;
+  top: calc(100% + 22px);
+  right: 0;
+  font-family: var(--script);
+  font-size: clamp(24px, 2.5vw, 38px);
+  line-height: 1.2;
+  color: var(--pink);
+  opacity: 0;
+  transition: opacity 3s ease 1.5s;
+  text-shadow: 0 0 20px rgba(255, 79, 154, 0.5);
+}
+
+.signature-on {
+  opacity: 1;
+}
+
+.signature strong {
+  font-weight: 400;
+  font-size: 1.3em;
+}
+
+.rose-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 11%;
+  left: 50%;
+  width: 46%;
+  transform: translate(-50%, 12px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.5s ease, transform 2.5s ease;
+}
+
+.caption-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.rose-caption h1 {
+  font-family: var(--serif);
+  font-size: clamp(27px, 3.4vw, 52px);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--pale);
+  text-shadow: 0 0 28px rgba(255, 79, 154, 0.25);
+}
+
+.rose-caption p {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.3vw, 20px);
+  color: #cba4b8;
+  font-style: italic;
+}
+
+.secret-hint {
+  position: absolute;
+  z-index: 5;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 0;
+  color: #d6a1bc;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.secret-hint:hover {
+  color: #fff;
+}
+
+.secret-hint span {
+  color: var(--pink);
+}
+
+.controls {
+  position: absolute;
+  z-index: 8;
+  right: 2.5%;
+  bottom: 3%;
+  display: flex;
+  gap: 8px;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 156, 197, 0.22);
+  border-radius: 50%;
+  background: rgba(20, 7, 15, 0.6);
+  color: #e7b5cc;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.control:hover,
+.control.active {
+  color: #ffe2ef;
+  border-color: rgba(255, 156, 197, 0.65);
+  background: rgba(92, 22, 53, 0.55);
+}
+
+.music-notice {
+  position: absolute;
+  z-index: 9;
+  bottom: 10%;
+  right: 2.5%;
+  max-width: 260px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #260d1b;
+  font-size: 12px;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 3%;
+  left: 3%;
+  color: #c69bb0;
+  font-size: 24px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(6px); }
+}
+
+.text-hidden .hero-brand,
+.text-hidden .opening,
+.text-hidden .poem-layout,
+.text-hidden .rose-caption,
+.text-hidden .secret-hint {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.name-reveal {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  pointer-events: none;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(70px, 13vw, 190px);
+  letter-spacing: 0.12em;
+  color: #ffe1ef;
+  text-shadow:
+    0 0 15px #ff4f9a,
+    0 0 50px #ff4f9a,
+    0 0 100px #ae1e65;
+  animation: nameMagic 4.5s both;
+}
+
+.name-reveal span {
+  font-size: 0.35em;
+}
+
+@keyframes nameMagic {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(12px);
+  }
+  25%, 70% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.closing {
+  position: relative;
+  min-height: 75vh;
+  padding: 110px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(74, 13, 39, 0.24),
+      transparent 60%
+    ),
+    #030103;
+  border-top: 1px solid rgba(255, 156, 197, 0.09);
+}
+
+.closing-star {
+  color: var(--pink);
+  font-size: 36px;
+  text-shadow: 0 0 24px #ff4f9a;
+}
+
+.closing h2 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 6vw, 90px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--pale);
+  margin: 20px 0;
+  text-shadow: 0 0 35px rgba(255, 79, 154, 0.25);
+}
+
+.closing-copy {
+  max-width: 550px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 27px);
+  font-style: italic;
+  line-height: 1.5;
+  color: #e5c1d2;
+}
+
+.closing-line {
+  width: 80px;
+  height: 1px;
+  margin: 20px 0;
+  background: linear-gradient(
+    90deg, transparent, #d17a9f, transparent
+  );
+}
+
+.closing-signature,
+.letter-signature {
+  font-family: var(--script);
+  color: var(--pink);
+  font-size: 34px;
+  line-height: 1.3;
+}
+
+.closing-signature span {
+  font-size: 1.3em;
+}
+
+.letter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 156, 197, 0.45);
+  border-radius: 40px;
+  color: var(--pale);
+  background: rgba(81, 20, 48, 0.28);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.letter-button:hover {
+  background: rgba(125, 31, 71, 0.4);
+  box-shadow: 0 0 25px rgba(255, 79, 154, 0.15);
+}
+
+.replay-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  border: 0;
+  background: transparent;
+  color: #b991a5;
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 25px 5%;
+  border-top: 1px solid rgba(255, 156, 197, 0.1);
+  color: #a47b90;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.love-letter {
+  width: min(620px, calc(100% - 32px));
+  max-height: 88svh;
+  padding: 0;
+  color: #f5dbe8;
+  border: 1px solid rgba(255, 156, 197, 0.3);
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(93, 23, 53, 0.45),
+      transparent 65%
+    ),
+    #12070e;
+  box-shadow: 0 0 80px rgba(255, 79, 154, 0.15);
+}
+
+.love-letter::backdrop {
+  background: rgba(3, 1, 3, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.letter-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 156, 197, 0.1);
+  color: var(--pale);
+}
+
+.letter-inner {
+  padding: clamp(28px, 5vw, 55px);
+}
+
+.letter-ornament {
+  text-align: center;
+  color: var(--pink);
+  font-size: 24px;
+}
+
+.letter-inner h2 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--pale);
+  margin: 16px 0;
+}
+
+.letter-inner > p:not(.eyebrow) {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.5vw, 24px);
+  line-height: 1.55;
+}
+
+.letter-signature {
+  text-align: right;
+  margin-top: 25px;
+}
+
+/* Tablet: preserve the flower, move the poem below it. */
+@media (max-width: 1050px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    overflow: hidden;
+    padding-top: 0;
+  }
+
+  .hero-brand {
+    top: 24px;
+  }
+
+  .rose-canvas {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 65svh;
+    min-height: 390px;
+    max-height: 720px;
+    margin-top: 55px;
+  }
+
+  .moon {
+    top: 13%;
+    left: 52%;
+  }
+
+  .poem-layout {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 20px 6% 100px;
+  }
+
+  .poem-column,
+  .poem-column.left,
+  .poem-column.right {
+    position: static;
+    width: auto;
+    transform: none;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .stanza {
+    font-size: clamp(17px, 2.2vw, 22px);
+  }
+
+  .signature {
+    position: static;
+    font-size: 30px;
+  }
+
+  .rose-caption {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    transform: none;
+    padding: 0 20px 20px;
+  }
+
+  .rose-caption.caption-on {
+    transform: none;
+  }
+
+  .secret-hint {
+    bottom: 25px;
+  }
+
+  .controls {
+    bottom: 65px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .hero:fullscreen {
+    overflow-y: auto;
+  }
+}
+
+/* Mobile: a full bloom first, then the poem in reading order. */
+@media (max-width: 600px) {
+  .hero-brand {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    gap: 8px;
+  }
+
+  .rose-canvas {
+    height: 57svh;
+    min-height: 330px;
+    max-height: 520px;
+    margin-top: 60px;
+  }
+
+  .moon {
+    width: 100px;
+    top: 95px;
+    left: 55%;
+  }
+
+  .poem-layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 15px 18px 120px;
+  }
+
+  .poem-column,
+  .poem-column.left,
+  .poem-column.right {
+    gap: 26px;
+  }
+
+  .stanza {
+    font-size: clamp(18px, 4.6vw, 23px);
+    line-height: 1.5;
+  }
+
+  .rose-caption h1 {
+    font-size: 34px;
+  }
+
+  .rose-caption p {
+    font-size: 17px;
+  }
+
+  .opening {
+    top: 25%;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .closing {
+    min-height: 65vh;
+    padding: 80px 22px;
+  }
+
+  .music-notice {
+    bottom: 115px;
+    right: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
